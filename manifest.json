@@ -1,0 +1,19 @@
+{
+  "name": "Lynns Leerwereld",
+  "short_name": "Leerwereld",
+  "description": "Rustige, prikkelarme leeromgeving voor groep 6 met 7 vakken en 10 niveaus.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7f5",
+  "theme_color": "#4a7c59",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

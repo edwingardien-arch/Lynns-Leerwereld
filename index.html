@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Lynns Leerwereld</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4a7c59">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #eef3ef;
+      --primary: #4a7c59;
+      --primary-dark: #386145;
+      --accent: #e6a93c;
+      --accent-soft: #fdf4e3;
+      --text: #223028;
+      --text-muted: #56685e;
+      --border: #d5e0d8;
+      --ok-bg: #e4f3e8;
+      --ok-border: #4a7c59;
+      --try-bg: #fff3e0;
+      --try-border: #d98a2b;
+      --radius: 18px;
+      --shadow: 0 4px 14px rgba(34, 48, 40, 0.07);
+      --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+
+    body.calm-mode {
+      --bg: #f6f7f6;
+      --surface-soft: #f0f2f0;
+      --accent: #6c8c74;
+      --accent-soft: #eef3ef;
+      --shadow: none;
+    }
+    body.calm-mode * {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    body.dyslexia-mode {
+      font-size: 19px;
+      letter-spacing: 0.05em;
+      word-spacing: 0.14em;
+      line-height: 1.85;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .star-pill {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      cursor: default;
+    }
+
+    nav {
+      max-width: 980px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    p.sub {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-soft:hover { background: #e2ebe4; }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      color: #6b4b0e;
+      border-color: var(--accent);
+    }
+
+    .btn-danger {
+      background: #fbeaea;
+      color: #8c2d2d;
+      border-color: #e6bcbc;
+    }
+
+    .grid-subjects {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .subject-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .subject-card:hover, .subject-card.selected {
+      border-color: var(--primary);
+      background: #e7f1ea;
+    }
+
+    .subject-emoji { font-size: 1.7rem; }
+    .subject-title { font-weight: 700; font-size: 1.05rem; }
+    .subject-meta { font-size: 0.85rem; color: var(--text-muted); }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .level-btn {
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .level-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .level-btn.done {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Week / Halfjaar leerpad */
+    .progress-bar-wrap {
+      background: var(--surface-soft);
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin: 10px 0 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .week-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: var(--surface-soft);
+    }
+
+    .week-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .day-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .day-btn {
+      flex: 1;
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .day-btn.done {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--primary-dark);
+    }
+
+    .day-btn.next-up {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 2px rgba(74, 124, 89, 0.15);
+    }
+
+    /* Quiz interface */
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .story-box {
+      background: #f9fbf9;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .question-box {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 12px 0 16px;
+    }
+
+    .speak-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .option-btn {
+      padding: 16px;
+      min-height: 60px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .option-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--primary-dark);
+    }
+
+    .option-btn.wrong {
+      background: var(--try-bg);
+      border-color: var(--try-border);
+      color: #7c4a12;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback-box.ok {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--primary-dark);
+    }
+    .feedback-box.try {
+      display: block;
+      background: var(--try-bg);
+      border: 1px solid var(--try-border);
+      color: #7c4a12;
+    }
+
+    /* Scratchpad */
+    .scratchpad-wrap {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      background: var(--surface-soft);
+    }
+
+    .scratch-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    canvas#scratchCanvas {
+      width: 100%;
+      height: 210px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      touch-action: none;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* Island & Stickers */
+    .island-scene {
+      background: linear-gradient(180deg, #dff0f7 0%, #dff0f7 48%, #a6d5c4 48%, #85bfaa 100%);
+      border-radius: 18px;
+      padding: 20px;
+      min-height: 270px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .island-ground {
+      background: #8ec07c;
+      border-radius: 50% 50% 24px 24px / 34px 34px 16px 16px;
+      padding: 22px 16px;
+      margin-top: 56px;
+      min-height: 170px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      border: 2px solid #75a864;
+    }
+
+    .island-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 10px 14px;
+      border-radius: 14px;
+      min-width: 96px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .island-item.locked {
+      opacity: 0.42;
+      filter: grayscale(1);
+    }
+
+    .island-item span.ico { font-size: 2rem; margin-bottom: 4px; }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 12px;
+    }
+
+    .sticker-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-soft);
+    }
+
+    .sticker-card.unlocked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .sticker-card.locked { opacity: 0.45; }
+    .sticker-ico { font-size: 2.3rem; margin-bottom: 6px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .brand h1 { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">⭐</div>
+      <div>
+        <h1>Lynns Leerwereld</h1>
+        <small>Groep 6 · Halfjaar Leerpad</small>
+      </div>
+    </div>
+    <div class="top-controls">
+      <span class="pill star-pill" id="starDisplay">⭐ 0 sterren</span>
+      <button class="pill" id="calmBtn" type="button">🌿 Extra rustig</button>
+      <button class="pill" id="dyslexiaBtn" type="button">🔤 Leesletter</button>
+    </div>
+  </div>
+</header>
+
+<nav id="mainNav">
+  <button class="nav-btn active" data-tab="pad">🗺️ Leerpad</button>
+  <button class="nav-btn" data-tab="vrij">🎯 Vrij oefenen</button>
+  <button class="nav-btn" data-tab="eiland">⛺ Kampeer-eiland</button>
+  <button class="nav-btn" data-tab="stickers">🏅 Stickerboek</button>
+  <button class="nav-btn" data-tab="ouders">📊 Ouder-overzicht</button>
+</nav>
+
+<main>
+  <!-- TAB 1: LEERPAD -->
+  <section id="tab-pad" class="tab-view">
+    <div class="card">
+      <h2>Halfjaar Leerpad (26 weken × 3 dagen)</h2>
+      <p class="sub">Elke lesdag bestaat uit 6 rustige vragen uit verschillende vakken. Zonder klokje, helemaal op jouw tempo.</p>
+      <div id="padSummaryText" style="font-weight:700;"></div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="padProgressFill"></div></div>
+      <button class="btn" id="startNextDayBtn" type="button">▶ Start volgende lesdag</button>
+    </div>
+    <div class="week-grid" id="weekGrid"></div>
+  </section>
+
+  <!-- TAB 2: VRIJ OEFENEN -->
+  <section id="tab-vrij" class="tab-view hidden">
+    <div class="card">
+      <h2>Kies een vak</h2>
+      <p class="sub">Alle 7 vakken hebben 10 oplopende niveaus.</p>
+      <div class="grid-subjects" id="subjectGrid"></div>
+    </div>
+    <div class="card hidden" id="levelPickerCard">
+      <h2 id="selectedSubjectTitle">Kies een niveau</h2>
+      <p class="sub">Begin rustig bij Level 1 of kies een niveau dat goed past.</p>
+      <div class="level-grid" id="levelGrid"></div>
+      <button class="btn" id="startFreeBtn" type="button">▶ Start deze oefening (5 vragen)</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: KAMPEER-EILAND -->
+  <section id="tab-eiland" class="tab-view hidden">
+    <div class="card">
+      <h2>Lynns Kampeer-eiland</h2>
+      <p class="sub">Met elke ster die je verdient groeit jouw eiland verder mee.</p>
+      <div class="island-scene">
+        <div style="font-size:1.5rem; display:flex; justify-content:space-between;">
+          <span>☁️</span><span>☀️</span><span>☁️</span>
+        </div>
+        <div class="island-ground" id="islandGround"></div>
+      </div>
+      <div id="islandNextInfo" class="badge"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: STICKERBOEK -->
+  <section id="tab-stickers" class="tab-view hidden">
+    <div class="card">
+      <h2>Stickerboek</h2>
+      <p class="sub">Verzamel stickers door lesdagen af te ronden en sterren te sparen.</p>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: OUDER-OVERZICHT -->
+  <section id="tab-ouders" class="tab-view hidden">
+    <div class="card">
+      <h2>Ouder-overzicht & Back-up</h2>
+      <p class="sub">Voortgang wordt automatisch opgeslagen in deze app op de tablet.</p>
+      <div class="stats-grid" id="parentStats"></div>
+      <div id="subjectProgressList" style="margin-bottom:18px;"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-soft" id="exportBtn" type="button">💾 Exporteer back-up (.json)</button>
+        <label class="btn btn-soft" style="cursor:pointer;">
+          📂 Importeer back-up
+          <input type="file" id="importInput" accept=".json" style="display:none;">
+        </label>
+        <button class="btn btn-danger" id="resetBtn" type="button">🗑️ Voortgang wissen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="quizView" class="hidden">
+    <div class="card">
+      <div class="quiz-top">
+        <div>
+          <span class="badge" id="quizMetaBadge">Vak · Level 1</span>
+          <span class="badge" id="quizCountBadge">Vraag 1 van 5</span>
+        </div>
+        <button class="btn btn-soft" id="exitQuizBtn" type="button" style="min-height:40px; padding:8px 14px;">✕ Stoppen</button>
+      </div>
+
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="quizProgressFill"></div></div>
+
+      <div id="storyBox" class="story-box hidden"></div>
+
+      <div class="speak-row">
+        <button class="btn btn-accent" id="speakQuestionBtn" type="button">🔊 Lees vraag voor</button>
+        <button class="btn btn-soft hidden" id="speakEnglishBtn" type="button">🇬🇧 Luister (Engels)</button>
+        <button class="btn btn-soft hidden" id="toggleScratchBtn" type="button">✏️ Kladblaadje</button>
+      </div>
+
+      <div class="question-box" id="questionText"></div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div id="feedbackBox" class="feedback-box"></div>
+
+      <div id="scratchpadWrap" class="scratchpad-wrap hidden">
+        <div class="scratch-tools">
+          <strong style="margin-right:auto;">Kladblaadje</strong>
+          <button class="btn btn-soft" id="penBtn" type="button" style="min-height:38px; padding:6px 12px;">✏️ Pen</button>
+          <button class="btn btn-soft" id="eraserBtn" type="button" style="min-height:38px; padding:6px 12px;">🧽 Gum</button>
+          <button class="btn btn-soft" id="clearCanvasBtn" type="button" style="min-height:38px; padding:6px 12px;">🗑️ Wis alles</button>
+        </div>
+        <canvas id="scratchCanvas" width="760" height="220"></canvas>
+      </div>
+
+      <div style="margin-top:18px; display:flex; justify-content:flex-end;">
+        <button class="btn hidden" id="nextQuestionBtn" type="button">Volgende vraag →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="resultView" class="hidden">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:3.2rem; margin-bottom:8px;">🌟</div>
+      <h2 id="resultTitle">Goed gedaan, Lynn!</h2>
+      <p class="sub" id="resultText"></p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px;">
+        <button class="btn" id="backHomeBtn" type="button">Terug naar overzicht</button>
+        <button class="btn btn-soft" id="goIslandBtn" type="button">⛺ Bekijk Kampeer-eiland</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'lynns_leerwereld_pwa_v1';
+
+  const SUBJECTS = [
+    { id: 'lezen', name: 'Lezen', emoji: '📖', desc: 'Woorden, betekenis en zinnen' },
+    { id: 'spelling', name: 'Spelling', emoji: '✍️', desc: 'Regels, klanken en werkwoorden' },
+    { id: 'taal', name: 'Taal', emoji: '💬', desc: 'Woordsoorten, zinsdelen en taal' },
+    { id: 'rekenen', name: 'Rekenen', emoji: '🧮', desc: 'Sommen, tafels, tijd en geld' },
+    { id: 'topo', name: 'Topo', emoji: '🗺️', desc: 'Nederland, Europa en de wereld' },
+    { id: 'begrijpend', name: 'Begrijpend lezen', emoji: '🔍', desc: 'Korte verhaaltjes met vragen' },
+    { id: 'engels', name: 'Engels', emoji: '🇬🇧', desc: 'Woordjes, zinnen en luisteren' }
+  ];
+
+  const ISLAND_ITEMS = [
+    { stars: 3, icon: '⛺', name: 'Gezellige tent' },
+    { stars: 8, icon: '🔥', name: 'Kampvuur' },
+    { stars: 15, icon: '🌲', name: 'Dennenbomen' },
+    { stars: 24, icon: '🐱', name: 'Eilandpoes' },
+    { stars: 35, icon: '🚐', name: 'Caravan' },
+    { stars: 48, icon: '🎣', name: 'Visserssteiger' },
+    { stars: 65, icon: '🛶', name: 'Kano op het meer' },
+    { stars: 85, icon: '🧺', name: 'Picknicktafel' },
+    { stars: 110, icon: '🔭', name: 'Sterrenkijker' },
+    { stars: 140, icon: '🚩', name: 'Feestvlaggetjes' },
+    { stars: 180, icon: '🏡', name: 'Boomhut' },
+    { stars: 230, icon: '🌈', name: 'Regenboog' }
+  ];
+
+  const STICKERS = [
+    { id: 's1', icon: '🌱', name: 'Eerste stap', check: s => s.totalAnswered >= 1 },
+    { id: 's2', icon: '⭐', name: '10 sterren', check: s => s.stars >= 10 },
+    { id: 's3', icon: '🔥', name: '3 lesdagen klaar', check: s => s.completedDays.length >= 3 },
+    { id: 's4', icon: '⛺', name: 'Kampeerster', check: s => s.stars >= 25 },
+    { id: 's5', icon: '🇬🇧', name: 'Engels ontdekt', check: s => (s.subjectStats.engels || 0) >= 3 },
+    { id: 's6', icon: '🧮', name: 'Rekenkampioen', check: s => (s.subjectStats.rekenen || 0) >= 10 },
+    { id: 's7', icon: '🗺️', name: 'Wereldreiziger', check: s => (s.subjectStats.topo || 0) >= 10 },
+    { id: 's8', icon: '📖', name: 'Leesheld', check: s => ((s.subjectStats.lezen || 0) + (s.subjectStats.begrijpend || 0)) >= 10 },
+    { id: 's9', icon: '🏆', name: '15 lesdagen', check: s => s.completedDays.length >= 15 },
+    { id: 's10', icon: '🌟', name: '100 sterren', check: s => s.stars >= 100 },
+    { id: 's11', icon: '👑', name: 'Halverwege (39 dagen)', check: s => s.completedDays.length >= 39 },
+    { id: 's12', icon: '🎉', name: 'Halfjaar Meester!', check: s => s.completedDays.length >= 78 }
+  ];
+
+  function defaultState() {
+    return {
+      stars: 0,
+      totalAnswered: 0,
+      completedDays: [],
+      completedLevels: {},
+      subjectStats: {},
+      calmMode: false,
+      dyslexiaMode: false
+    };
+  }
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      return Object.assign(defaultState(), JSON.parse(raw));
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+    updateHeader();
+  }
+
+  /* ==================== SPEECH ==================== */
+  function speakText(text, lang) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang || 'nl-NL';
+    utter.rate = lang && lang.startsWith('en') ? 0.88 : 0.92;
+    const voices = window.speechSynthesis.getVoices();
+    if (voices && voices.length) {
+      const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(utter.lang.slice(0, 2).toLowerCase()));
+      if (match) utter.voice = match;
+    }
+    window.speechSynthesis.speak(utter);
+  }
+
+  /* ==================== QUESTION BANKS ==================== */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function makeNumericOptions(answer, step = 1, minVal = 0) {
+    const set = new Set([answer]);
+    const offsets = [-3, -2, -1, 1, 2, 3, 5, -5, 10, -10];
+    let tries = 0;
+    while (set.size < 4 && tries < 60) {
+      tries++;
+      const off = offsets[randInt(0, offsets.length - 1)] * step;
+      const cand = Math.round((answer + off) * 100) / 100;
+      if (cand >= minVal && cand !== answer) set.add(cand);
+    }
+    while (set.size < 4) set.add(answer + set.size * step);
+    return shuffle(Array.from(set)).map(n => String(n).replace('.', ','));
+  }
+
+  function generateMathQuestion(level) {
+    let q = '', ans = '', opts = [];
+    if (level === 1) {
+      const a = randInt(12, 55), b = randInt(11, 42);
+      if (Math.random() < 0.5) {
+        q = `Hoeveel is ${a} + ${b}?`;
+        ans = String(a + b);
+        opts = makeNumericOptions(a + b, 1, 1);
+      } else {
+        const big = Math.max(a, b) + 15, small = Math.min(a, b);
+        q = `Hoeveel is ${big} - ${small}?`;
+        ans = String(big - small);
+        opts = makeNumericOptions(big - small, 1, 0);
+      }
+    } else if (level === 2) {
+      const a = randInt(2, 9), b = randInt(2, 10);
+      q = `Hoeveel is ${a} × ${b}?`;
+      ans = String(a * b);
+      opts = makeNumericOptions(a * b, a > 5 ? 2 : 1, 1);
+    } else if (level === 3) {
+      const b = randInt(2, 9), res = randInt(2, 10), a = b * res;
+      q = `Hoeveel is ${a} : ${b}?`;
+      ans = String(res);
+      opts = makeNumericOptions(res, 1, 1);
+    } else if (level === 4) {
+      const a = randInt(125, 580), b = randInt(110, 390);
+      if (Math.random() < 0.5) {
+        q = `Reken uit: ${a} + ${b} = ?`;
+        ans = String(a + b);
+        opts = makeNumericOptions(a + b, 10, 10);
+      } else {
+        const big = a + 250;
+        q = `Reken uit: ${big} - ${b} = ?`;
+        ans = String(big - b);
+        opts = makeNumericOptions(big - b, 10, 10);
+      }
+    } else if (level === 5) {
+      const a = randInt(3, 9), b = randInt(11, 24);
+      q = `Reken uit: ${a} × ${b} = ?`;
+      ans = String(a * b);
+      opts = makeNumericOptions(a * b, 2, 10);
+    } else if (level === 6) {
+      const b = randInt(3, 9), res = randInt(11, 25), a = b * res;
+      q = `Reken uit: ${a} : ${b} = ?`;
+      ans = String(res);
+      opts = makeNumericOptions(res, 1, 5);
+    } else if (level === 7) {
+      const euro1 = randInt(2, 12), cent1 = [25, 50, 75][randInt(0, 2)];
+      const euro2 = randInt(1, 8), cent2 = [25, 50, 75][randInt(0, 2)];
+      const total = (euro1 * 100 + cent1 + euro2 * 100 + cent2) / 100;
+      const fmt = n => '€ ' + n.toFixed(2).replace('.', ',');
+      q = `Lynn koopt iets van ${fmt(euro1 + cent1/100)} en iets van ${fmt(euro2 + cent2/100)}. Hoeveel kost dat samen?`;
+      ans = fmt(total);
+      opts = shuffle([fmt(total), fmt(total + 0.5), fmt(total - 0.5), fmt(total + 1)]);
+    } else if (level === 8) {
+      const pool = [
+        { q: 'Hoeveel minuten zitten er in 1,5 uur?', a: '90 minuten', o: ['90 minuten', '75 minuten', '100 minuten', '60 minuten'] },
+        { q: 'Hoeveel centimeter is 2,5 meter?', a: '250 cm', o: ['250 cm', '25 cm', '2500 cm', '205 cm'] },
+        { q: 'Hoeveel gram is 1,5 kilogram?', a: '1500 gram', o: ['1500 gram', '150 gram', '1050 gram', '500 gram'] },
+        { q: 'Het is 14:20. Over 45 minuten begint de training. Hoe laat is dat?', a: '15:05', o: ['15:05', '15:15', '14:65', '15:00'] },
+        { q: 'Hoeveel milliliter is een halve liter?', a: '500 ml', o: ['500 ml', '50 ml', '250 ml', '1000 ml'] }
+      ];
+      const pick = pool[randInt(0, pool.length - 1)];
+      return { subject: 'rekenen', level, q: pick.q, answer: pick.a, options: shuffle(pick.o) };
+    } else if (level === 9) {
+      const pool = [
+        { q: 'Wat is 1/4 van 40?', a: '10', o: ['10', '8', '12', '20'] },
+        { q: 'Wat is 1/2 van 90?', a: '45', o: ['45', '40', '50', '35'] },
+        { q: 'Wat is 3/4 van 20?', a: '15', o: ['15', '12', '10', '16'] },
+        { q: 'Reken uit: 2,4 + 1,5 = ?', a: '3,9', o: ['3,9', '3,8', '4,1', '3,4'] },
+        { q: 'Reken uit: 5,8 - 2,3 = ?', a: '3,5', o: ['3,5', '3,6', '2,5', '4,5'] }
+      ];
+      const pick = pool[randInt(0, pool.length - 1)];
+      return { subject: 'rekenen', level, q: pick.q, answer: pick.a, options: shuffle(pick.o) };
+    } else {
+      const dozen = randInt(4, 9), perDoos = randInt(6, 12), extra = randInt(3, 8);
+      const total = dozen * perDoos + extra;
+      q = `In een krat zitten ${dozen} pakken met elk ${perDoos} koekjes. Er liggen ook nog ${extra} losse koekjes bij. Hoeveel koekjes zijn dat samen?`;
+      ans = String(total);
+      opts = makeNumericOptions(total, 2, 10);
+    }
+    return { subject: 'rekenen', level, q, answer: ans, options: opts };
+  }
+
+  const BANK = {
+    lezen: {
+      1: [
+        { q: 'Welk woord past het best? De hond blaft heel ...', a: 'hard', o: ['hard', 'blauw', 'vierkant', 'zoet'] },
+        { q: 'Welk woord betekent bijna hetzelfde als "blij"?', a: 'vrolijk', o: ['vrolijk', 'boos', 'moe', 'koud'] },
+        { q: 'Wat is het tegenovergestelde van "groot"?', a: 'klein', o: ['klein', 'lang', 'dik', 'snel'] },
+        { q: 'Welk woord hoort bij de winter?', a: 'schaatsen', o: ['schaatsen', 'zwembroek', 'zonnebrand', 'sandalen'] },
+        { q: 'Lees goed: "Mees zet zijn fiets in de schuur." Waar staat de fiets?', a: 'In de schuur', o: ['In de schuur', 'Op straat', 'In de kamer', 'Op school'] }
+      ],
+      2: [
+        { q: 'Welk woord is een samenstelling van twee woorden?', a: 'voetbalveld', o: ['voetbalveld', 'lopen', 'aardig', 'tafel'] },
+        { q: 'Wat is het tegenovergestelde van "vroeg"?', a: 'laat', o: ['laat', 'snel', 'kort', 'licht'] },
+        { q: 'Welk woord past? De bakker bakt vers ...', a: 'brood', o: ['brood', 'water', 'steen', 'papier'] },
+        { q: 'Welk woord betekent bijna hetzelfde als "snel"?', a: 'vlug', o: ['vlug', 'traag', 'stil', 'zwaar'] },
+        { q: 'Welk woord hoort NIET in het rijtje? appel, peer, banaan, stoel', a: 'stoel', o: ['stoel', 'appel', 'peer', 'banaan'] }
+      ],
+      3: [
+        { q: 'Wat betekent "opgelucht"?', a: 'Blij dat iets spannends voorbij is', o: ['Blij dat iets spannends voorbij is', 'Heel erg honger hebben', 'Snel wegrennen', 'In de lucht vliegen'] },
+        { q: 'Welk woord past? De tent staat stevig vast met ...', a: 'haringen', o: ['haringen', 'lepels', 'sokken', 'boeken'] },
+        { q: 'Wat is het tegenovergestelde van "voorzichtig"?', a: 'onvoorzichtig', o: ['onvoorzichtig', 'rustig', 'zachtjes', 'netjes'] },
+        { q: 'Welk woord betekent hetzelfde als "prachtig"?', a: 'heel mooi', o: ['heel mooi', 'heel oud', 'heel klein', 'heel nat'] },
+        { q: 'Uit welke twee woorden bestaat "regendruppel"?', a: 'regen + druppel', o: ['regen + druppel', 're + gendruppel', 'regen + pel', 'reg + endruppel'] }
+      ],
+      4: [
+        { q: 'Wat betekent "nieuwsgierig"?', a: 'Graag willen weten hoe iets zit', o: ['Graag willen weten hoe iets zit', 'Heel erg bang zijn', 'Geen zin hebben', 'Alles vergeten'] },
+        { q: 'Welk woord past? Omdat het donker was, deden we de ... aan.', a: 'zaklamp', o: ['zaklamp', 'paraplu', 'wekker', 'deurbel'] },
+        { q: 'Wat is het tegenovergestelde van "smal"?', a: 'breed', o: ['breed', 'diep', 'hoog', 'kort'] },
+        { q: 'Welk woord betekent bijna hetzelfde als "fluisteren"?', a: 'zachtjes praten', o: ['zachtjes praten', 'hard roepen', 'zingen', 'lachen'] },
+        { q: 'Welk woord hoort bij een bibliotheek?', a: 'lenen', o: ['lenen', 'koken', 'zwemmen', 'tanken'] }
+      ],
+      5: [
+        { q: 'Wat betekent "samenwerken"?', a: 'Met elkaar een taak doen', o: ['Met elkaar een taak doen', 'Alleen in je kamer zitten', 'Tegen elkaar strijden', 'Hard weglopen'] },
+        { q: 'Welk woord past? De trein had tien minuten ...', a: 'vertraging', o: ['vertraging', 'vakantie', 'tekening', 'verjaardag'] },
+        { q: 'Wat is het tegenovergestelde van "dapper"?', a: 'bang', o: ['bang', 'sterk', 'slim', 'lief'] },
+        { q: 'Wat betekent "ontdekken"?', a: 'Iets nieuws vinden of merken', o: ['Iets nieuws vinden of merken', 'Iets kwijtraken', 'Iets verstoppen', 'Iets opeten'] },
+        { q: 'Welk woord hoort NIET bij kamperen? slaapzak, camping, zwemband, verkeerslicht', a: 'verkeerslicht', o: ['verkeerslicht', 'slaapzak', 'camping', 'zwemband'] }
+      ],
+      6: [
+        { q: 'Wat betekent "geconcentreerd"?', a: 'Met al je aandacht ergens mee bezig zijn', o: ['Met al je aandacht ergens mee bezig zijn', 'Heel druk rondrennen', 'Bijna in slaap vallen', 'Hard praten'] },
+        { q: 'Welk woord is een synoniem voor "enorm"?', a: 'reusachtig', o: ['reusachtig', 'piepklein', 'gewoon', 'smal'] },
+        { q: 'Wat betekent "twijfelen"?', a: 'Nog niet zeker weten wat je moet kiezen', o: ['Nog niet zeker weten wat je moet kiezen', 'Meteen een besluit nemen', 'Heel boos worden', 'Iets overslaan'] },
+        { q: 'Welk woord past? De gids vertelde een boeiend ... over het kasteel.', a: 'verhaal', o: ['verhaal', 'stoep', 'kussen', 'bord'] },
+        { q: 'Wat is het tegenovergestelde van "zeldzaam"?', a: 'gewoon', o: ['gewoon', 'duur', 'mooi', 'oud'] }
+      ],
+      7: [
+        { q: 'Wat betekent "geduldig"?', a: 'Rustig kunnen wachten zonder boos te worden', o: ['Rustig kunnen wachten zonder boos te worden', 'Alles meteen willen hebben', 'Heel snel rennen', 'Hard roepen'] },
+        { q: 'Welk woord betekent bijna hetzelfde als "beschermen"?', a: 'veilig houden', o: ['veilig houden', 'vergeten', 'breken', 'verkopen'] },
+        { q: 'Wat betekent "de omgeving"?', a: 'Alles wat rondom een plek ligt', o: ['Alles wat rondom een plek ligt', 'Alleen het dak van een huis', 'Een nieuw spelletje', 'Een soort fiets'] },
+        { q: 'Welk woord past? Na de lange wandeling waren we helemaal ...', a: 'uitgeput', o: ['uitgeput', 'droog', 'vierkant', 'doorzichtig'] },
+        { q: 'Wat is het tegenovergestelde van "duidelijk"?', a: 'vaag', o: ['vaag', 'helder', 'netjes', 'groot'] }
+      ],
+      8: [
+        { q: 'Wat betekent "zelfstandig"?', a: 'Iets helemaal zelf kunnen doen', o: ['Iets helemaal zelf kunnen doen', 'Altijd hulp nodig hebben', 'Samen met tien mensen werken', 'Stil blijven staan'] },
+        { q: 'Welk woord past? De wetenschapper deed een belangrijk ...', a: 'onderzoek', o: ['onderzoek', 'broodje', 'kussen', 'gordijn'] },
+        { q: 'Wat is een synoniem voor "verbazen"?', a: 'verwonderen', o: ['verwonderen', 'vervelen', 'verdwijnen', 'verhuizen'] },
+        { q: 'Wat betekent "kwetsbaar"?', a: 'Snel beschadigd of gekwetst kunnen raken', o: ['Snel beschadigd of gekwetst kunnen raken', 'Heel sterk en hard', 'Onzichtbaar zijn', 'Heel zwaar wegen'] },
+        { q: 'Wat is het tegenovergestelde van "zuinig"?', a: 'verspillend', o: ['verspillend', 'spaargeld', 'rustig', 'klein'] }
+      ],
+      9: [
+        { q: 'Wat betekent "overtuigen"?', a: 'Iemand laten geloven dat iets waar of goed is', o: ['Iemand laten geloven dat iets waar of goed is', 'Iemand laten schrikken', 'Iets overschrijven', 'Samen zwemmen'] },
+        { q: 'Welk woord past? Voor het klimmen controleerden ze alle ...', a: 'veiligheidslijnen', o: ['veiligheidslijnen', 'pannenkoeken', 'brievenbussen', 'gordijnrails'] },
+        { q: 'Wat betekent "nauwkeurig"?', a: 'Heel precies en zonder fouten', o: ['Heel precies en zonder fouten', 'Snel en slordig', 'Ongeveer goed', 'Heel luid'] },
+        { q: 'Wat is het tegenovergestelde van "tijdelijk"?', a: 'blijvend', o: ['blijvend', 'kort', 'nieuw', 'snel'] },
+        { q: 'Welk woord betekent bijna hetzelfde als "oplossing"?', a: 'antwoord op een probleem', o: ['antwoord op een probleem', 'een nieuw probleem', 'een vraagteken', 'een pauze'] }
+      ],
+      10: [
+        { q: 'Wat betekent "betrouwbaar"?', a: 'Dat je op iemand of iets kunt rekenen', o: ['Dat je op iemand of iets kunt rekenen', 'Dat iets heel duur is', 'Dat iemand vaak te laat komt', 'Dat iets nieuw is'] },
+        { q: 'Wat betekent "samenhang"?', a: 'Hoe dingen met elkaar verbonden zijn', o: ['Hoe dingen met elkaar verbonden zijn', 'Iets aan de kapstok hangen', 'Alleen werken', 'Snel lezen'] },
+        { q: 'Welk woord past? Het museum toont een ... van oude munten.', a: 'verzameling', o: ['verzameling', 'wandeling', 'vergissing', 'verrassing'] },
+        { q: 'Wat is een synoniem voor "essentieel"?', a: 'heel belangrijk', o: ['heel belangrijk', 'helemaal niet nodig', 'grappig', 'eenvoudig'] },
+        { q: 'Wat betekent "kritisch kijken"?', a: 'Goed nadenken of iets echt klopt', o: ['Goed nadenken of iets echt klopt', 'Alles meteen geloven', 'Je ogen dichtdoen', 'Boos kijken'] }
+      ]
+    },
+
+    spelling: {
+      1: [
+        { q: 'Welk woord is goed gespeld?', a: 'hond', o: ['hond', 'hont', 'hondt', 'hoond'] },
+        { q: 'Welk woord is goed gespeld?', a: 'paard', o: ['paard', 'paart', 'paardt', 'pard'] },
+        { q: 'Welk woord is goed gespeld?', a: 'zingt', o: ['zingt', 'zinkt', 'zinngt', 'zigt'] },
+        { q: 'Welk woord is goed gespeld?', a: 'bank', o: ['bank', 'bang', 'banck', 'bangk'] },
+        { q: 'Welk woord is goed gespeld?', a: 'lucht', o: ['lucht', 'lugt', 'lucgt', 'luch'] }
+      ],
+      2: [
+        { q: 'Kies de juiste spelling (lange klank aan het eind van de klankgroep):', a: 'bomen', o: ['bomen', 'boomen', 'bommen', 'boommen'] },
+        { q: 'Kies de juiste spelling:', a: 'katten', o: ['katten', 'katen', 'kaatten', 'kattn'] },
+        { q: 'Kies de juiste spelling:', a: 'lopen', o: ['lopen', 'loopen', 'loppen', 'loepn'] },
+        { q: 'Kies de juiste spelling:', a: 'bakker', o: ['bakker', 'baker', 'baakker', 'bakr'] },
+        { q: 'Kies de juiste spelling:', a: 'vissen', o: ['vissen', 'visen', 'viessen', 'vissn'] }
+      ],
+      3: [
+        { q: 'Met ei of ij? Kies het goede woord:', a: 'trein', o: ['trein', 'trijn', 'treen', 'tryn'] },
+        { q: 'Met au of ou? Kies het goede woord:', a: 'blauw', o: ['blauw', 'blouw', 'blau', 'blou'] },
+        { q: 'Met ei of ij? Kies het goede woord:', a: 'ijsje', o: ['ijsje', 'eisje', 'iesje', 'ysje'] },
+        { q: 'Met au of ou? Kies het goede woord:', a: 'kabouter', o: ['kabouter', 'kabauter', 'kaboter', 'kaboutter'] },
+        { q: 'Met ei of ij? Kies het goede woord:', a: 'geit', o: ['geit', 'gijt', 'geijt', 'giet'] }
+      ],
+      4: [
+        { q: 'Kies de juiste spelling (verkleinwoord):', a: 'bloempje', o: ['bloempje', 'bloemje', 'bloemetje', 'bloemtje'] },
+        { q: 'Kies de juiste spelling:', a: 'huisje', o: ['huisje', 'huistje', 'huizje', 'huispje'] },
+        { q: 'Kies de juiste spelling:', a: 'koninkje', o: ['koninkje', 'koningje', 'koningtje', 'koninktje'] },
+        { q: 'Kies de juiste spelling:', a: 'zonnetje', o: ['zonnetje', 'zonetje', 'zontje', 'zonnje'] },
+        { q: 'Kies de juiste spelling:', a: 'cadeautje', o: ['cadeautje', 'kadootje', 'cadeauje', 'cadeutje'] }
+      ],
+      5: [
+        { q: 'Werkwoord in de tegenwoordige tijd: Hij ... naar school.', a: 'fietst', o: ['fietst', 'fiets', 'fietsd', 'fiest'] },
+        { q: 'Werkwoord: Ik ... een brief.', a: 'schrijf', o: ['schrijf', 'schrijft', 'schrijfd', 'schrijv'] },
+        { q: 'Werkwoord: Jij ... heel netjes.', a: 'werkt', o: ['werkt', 'werk', 'werkd', 'werckt'] },
+        { q: 'Werkwoord: ... jij graag boeken?', a: 'Lees', o: ['Lees', 'Leest', 'Leesd', 'Leestt'] },
+        { q: 'Werkwoord: Zij ... de bal.', a: 'vangt', o: ['vangt', 'vang', 'vankt', 'vangd'] }
+      ],
+      6: [
+        { q: 'Werkwoord met stam op -d: Hij ... het juiste antwoord.', a: 'vindt', o: ['vindt', 'vind', 'vint', 'vindd'] },
+        { q: 'Werkwoord met stam op -d: Ik ... dat een leuk spel.', a: 'vind', o: ['vind', 'vindt', 'vint', 'vinde'] },
+        { q: 'Werkwoord: Zij ... op de bank.', a: 'zit', o: ['zit', 'zitt', 'zid', 'zidt'] },
+        { q: 'Werkwoord: Hij ... heel hard.', a: 'wordt', o: ['wordt', 'word', 'wort', 'wordd'] },
+        { q: 'Werkwoord: ... jij morgen naar het zwembad?', a: 'Ga', o: ['Ga', 'Gaat', 'Gaa', 'Gad'] }
+      ],
+      7: [
+        { q: 'Woorden met c als k of s: Kies de goede spelling.', a: 'circus', o: ['circus', 'sirkus', 'cirkus', 'sircus'] },
+        { q: 'Kies de goede spelling:', a: 'citroen', o: ['citroen', 'sitroen', 'cietroen', 'sietroen'] },
+        { q: 'Kies de goede spelling:', a: 'computer', o: ['computer', 'komputer', 'compjoeter', 'kompjuter'] },
+        { q: 'Kies de goede spelling:', a: 'centimeter', o: ['centimeter', 'sentimeter', 'centiemeter', 'sentiemeter'] },
+        { q: 'Kies de goede spelling:', a: 'camping', o: ['camping', 'kamping', 'kemping', 'campin'] }
+      ],
+      8: [
+        { q: 'Woorden op -isch of -lijk: Kies het goede woord.', a: 'fantastisch', o: ['fantastisch', 'fantasties', 'fantastis', 'fantastig'] },
+        { q: 'Kies het goede woord:', a: 'vriendelijk', o: ['vriendelijk', 'vriendelik', 'vriendeluk', 'vrindelijk'] },
+        { q: 'Kies het goede woord:', a: 'praktisch', o: ['praktisch', 'prakties', 'practies', 'praktis'] },
+        { q: 'Kies het goede woord:', a: 'eerlijk', o: ['eerlijk', 'eerluk', 'eerlik', 'eerlijck'] },
+        { q: 'Kies het goede woord:', a: 'logisch', o: ['logisch', 'logies', 'loogisch', 'logis'] }
+      ],
+      9: [
+        { q: 'Meervoud met apostrof-s: Wat is het meervoud van "foto"?', a: "foto's", o: ["foto's", 'fotos', 'fotoos', "foto'ss"] },
+        { q: 'Wat is het meervoud van "auto"?', a: "auto's", o: ["auto's", 'autos', 'autoos', 'autoes'] },
+        { q: 'Wat is het meervoud van "baby"?', a: "baby's", o: ["baby's", 'babys', 'babies', 'babyes'] },
+        { q: 'Kies de juiste spelling met trema:', a: 'ideeën', o: ['ideeën', 'ideeen', 'idee-en', 'ideën'] },
+        { q: 'Kies de juiste spelling:', a: 'pinda\'s', o: ["pinda's", 'pindas', 'pindaas', 'pindaes'] }
+      ],
+      10: [
+        { q: 'Leenwoorden: Kies de goede spelling.', a: 'politie', o: ['politie', 'politsie', 'polietie', 'poliesie'] },
+        { q: 'Kies de goede spelling:', a: 'vakantie', o: ['vakantie', 'vakansie', 'vacantie', 'vakantsie'] },
+        { q: 'Kies de goede spelling:', a: 'chauffeur', o: ['chauffeur', 'sjauffeur', 'chafeur', 'schauffeur'] },
+        { q: 'Kies de goede spelling:', a: 'horloge', o: ['horloge', 'horloosje', 'horlozje', 'orloge'] },
+        { q: 'Kies de goede spelling:', a: 'bibliotheek', o: ['bibliotheek', 'biebliotheek', 'biblioteek', 'biblotheek'] }
+      ]
+    },
+
+    taal: {
+      1: [
+        { q: 'Welk woord is een lidwoord? "De kleine kat slaapt."', a: 'De', o: ['De', 'kleine', 'kat', 'slaapt'] },
+        { q: 'Welk lidwoord hoort voor "huis"?', a: 'het', o: ['het', 'de', 'die', 'dit'] },
+        { q: 'Welk lidwoord hoort voor "fiets"?', a: 'de', o: ['de', 'het', 'dat', 'dit'] },
+        { q: 'Wat zijn de drie lidwoorden in het Nederlands?', a: 'de, het, een', o: ['de, het, een', 'ik, jij, hij', 'en, of, maar', 'in, op, bij'] },
+        { q: 'Welk woord is een lidwoord? "Een snelle vogel vliegt."', a: 'Een', o: ['Een', 'snelle', 'vogel', 'vliegt'] }
+      ],
+      2: [
+        { q: 'Welk woord is een zelfstandig naamwoord? "De grote boom groeit."', a: 'boom', o: ['boom', 'grote', 'groeit', 'De'] },
+        { q: 'Welk woord is een zelfstandig naamwoord? "Het warme brood ruikt lekker."', a: 'brood', o: ['brood', 'warme', 'ruikt', 'lekker'] },
+        { q: 'Welk woord is een zelfstandig naamwoord?', a: 'rugzak', o: ['rugzak', 'rennen', 'groen', 'vrolijk'] },
+        { q: 'Welk woord is GEEN zelfstandig naamwoord?', a: 'springen', o: ['springen', 'tafel', 'hond', 'school'] },
+        { q: 'Welk woord is een zelfstandig naamwoord? "Zij leest een spannend boek."', a: 'boek', o: ['boek', 'leest', 'spannend', 'Zij'] }
+      ],
+      3: [
+        { q: 'Welk woord is een werkwoord? "Lynn tekent een eiland."', a: 'tekent', o: ['tekent', 'Lynn', 'een', 'eiland'] },
+        { q: 'Welk woord is een werkwoord? "Wij zwemmen in het meer."', a: 'zwemmen', o: ['zwemmen', 'Wij', 'in', 'meer'] },
+        { q: 'Welk woord is een werkwoord?', a: 'fietsen', o: ['fietsen', 'fiets', 'snel', 'mooi'] },
+        { q: 'Welk woord is een werkwoord? "De zon schijnt helder."', a: 'schijnt', o: ['schijnt', 'zon', 'helder', 'De'] },
+        { q: 'Welk woord is GEEN werkwoord?', a: 'stoel', o: ['stoel', 'lopen', 'lachen', 'eten'] }
+      ],
+      4: [
+        { q: 'Welk woord is een bijvoeglijk naamwoord? "De zachte kat spint."', a: 'zachte', o: ['zachte', 'kat', 'spint', 'De'] },
+        { q: 'Welk woord zegt hoe iets is (bijvoeglijk naamwoord)? "Een hoge berg."', a: 'hoge', o: ['hoge', 'berg', 'Een', 'is'] },
+        { q: 'Welk woord is een bijvoeglijk naamwoord?', a: 'blauw', o: ['blauw', 'auto', 'rijden', 'onder'] },
+        { q: 'Welk woord is een bijvoeglijk naamwoord? "Het lekkere ijsje smelt."', a: 'lekkere', o: ['lekkere', 'ijsje', 'smelt', 'Het'] },
+        { q: 'Welk woord is een bijvoeglijk naamwoord? "Een vriendelijke juf."', a: 'vriendelijke', o: ['vriendelijke', 'juf', 'Een', 'praat'] }
+      ],
+      5: [
+        { q: 'Wat is de persoonsvorm in: "Morgen gaan wij naar de camping."?', a: 'gaan', o: ['gaan', 'Morgen', 'wij', 'camping'] },
+        { q: 'Wat is de persoonsvorm in: "De kat springt op de bank."?', a: 'springt', o: ['springt', 'kat', 'op', 'bank'] },
+        { q: 'Wat is de persoonsvorm in: "Gisteren bakte papa pannenkoeken."?', a: 'bakte', o: ['bakte', 'Gisteren', 'papa', 'pannenkoeken'] },
+        { q: 'Hoe vind je de persoonsvorm het makkelijkst?', a: 'Door de zin een vraagzin te maken', o: ['Door de zin een vraagzin te maken', 'Het laatste woord kiezen', 'Het langste woord kiezen', 'Een lidwoord zoeken'] },
+        { q: 'Wat is de persoonsvorm in: "Elke week leest Lynn een boek."?', a: 'leest', o: ['leest', 'week', 'Lynn', 'boek'] }
+      ],
+      6: [
+        { q: 'Wat is het onderwerp in: "De hond eet zijn brokken."?', a: 'De hond', o: ['De hond', 'eet', 'zijn brokken', 'brokken'] },
+        { q: 'Wat is het onderwerp in: "Morgen fietst Bram naar school."?', a: 'Bram', o: ['Bram', 'Morgen', 'fietst', 'naar school'] },
+        { q: 'Wat is het onderwerp in: "In de tuin bloeien mooie bloemen."?', a: 'mooie bloemen', o: ['mooie bloemen', 'In de tuin', 'bloeien', 'tuin'] },
+        { q: 'Welke vraag stel je om het onderwerp te vinden?', a: 'Wie of wat + persoonsvorm?', o: ['Wie of wat + persoonsvorm?', 'Waar + persoonsvorm?', 'Wanneer + persoonsvorm?', 'Hoe laat + persoonsvorm?'] },
+        { q: 'Wat is het onderwerp in: "Wij spelen een bordspel."?', a: 'Wij', o: ['Wij', 'spelen', 'een bordspel', 'bordspel'] }
+      ],
+      7: [
+        { q: 'Welk woord is een voorzetsel? "De kat zit onder de tafel."', a: 'onder', o: ['onder', 'kat', 'zit', 'tafel'] },
+        { q: 'Welk woord is een voorzetsel? "Het boek ligt op de kast."', a: 'op', o: ['op', 'boek', 'ligt', 'kast'] },
+        { q: 'Welk woord is een voegwoord? "Ik neem mijn jas mee, want het regent."', a: 'want', o: ['want', 'jas', 'regent', 'mijn'] },
+        { q: 'Welk voegwoord past? "Ik wilde buiten spelen, ... het ging onweren."', a: 'maar', o: ['maar', 'of', 'dus', 'want'] },
+        { q: 'Welk woord is een voorzetsel?', a: 'tussen', o: ['tussen', 'lopen', 'blij', 'tafel'] }
+      ],
+      8: [
+        { q: 'Staat deze zin in de tegenwoordige tijd of verleden tijd? "Wij liepen door het bos."', a: 'Verleden tijd', o: ['Verleden tijd', 'Tegenwoordige tijd', 'Toekomende tijd', 'Vraagzin'] },
+        { q: 'Zet in de verleden tijd: "Hij werkt hard." -> "Hij ... hard."', a: 'werkte', o: ['werkte', 'werkde', 'werkt', 'gewerkt'] },
+        { q: 'Zet in de verleden tijd: "Zij zwemt in zee." -> "Zij ... in zee."', a: 'zwom', o: ['zwom', 'zwemde', 'zwemte', 'gezwommen'] },
+        { q: 'Zet in de tegenwoordige tijd: "Ik las een strip." -> "Ik ... een strip."', a: 'lees', o: ['lees', 'leest', 'lasde', 'gelezen'] },
+        { q: 'Zet in de verleden tijd: "Wij spelen buiten." -> "Wij ... buiten."', a: 'speelden', o: ['speelden', 'speelten', 'spelen', 'gespeeld'] }
+      ],
+      9: [
+        { q: 'Wat betekent het spreekwoord: "Met de deur in huis vallen"?', a: 'Meteen zeggen wat je wilt zeggen', o: ['Meteen zeggen wat je wilt zeggen', 'De deur per ongeluk kapotmaken', 'Hard op de deur kloppen', 'Naar binnen rennen'] },
+        { q: 'Wat betekent: "Een gat in de lucht springen"?', a: 'Heel erg blij zijn', o: ['Heel erg blij zijn', 'Heel hoog kunnen springen', 'Geschrokken zijn', 'Boos worden'] },
+        { q: 'Wat betekent: "Appeltje-eitje"?', a: 'Heel erg makkelijk', o: ['Heel erg makkelijk', 'Een lekker ontbijt', 'Heel moeilijk', 'Iets vergeten'] },
+        { q: 'Wat betekent: "Op hete kolen zitten"?', a: 'Erg ongeduldig zijn', o: ['Erg ongeduldig zijn', 'Het heel warm hebben', 'Bij een kampvuur zitten', 'Heel rustig zijn'] },
+        { q: 'Wat betekent: "De kat uit de boom kijken"?', a: 'Eerst rustig afwachten voordat je iets doet', o: ['Eerst rustig afwachten voordat je iets doet', 'Een kat helpen klimmen', 'Naar de dierentuin gaan', 'Snel wegrennen'] }
+      ],
+      10: [
+        { q: 'Wat is het gezegde (alle werkwoorden) in: "Lynn heeft een mooi verhaal geschreven."?', a: 'heeft geschreven', o: ['heeft geschreven', 'heeft', 'geschreven', 'mooi verhaal'] },
+        { q: 'Wat is het meervoud van "stad"?', a: 'steden', o: ['steden', 'staden', 'stadden', 'stads'] },
+        { q: 'Wat is de overtreffende trap van "goed"? (goed - beter - ...)', a: 'best', o: ['best', 'goedst', 'beterst', 'meest goed'] },
+        { q: 'Welke zin is een uitroepende zin?', a: 'Wat een geweldig idee!', o: ['Wat een geweldig idee!', 'Ga je morgen mee?', 'De zon schijnt vandaag.', 'Ik lees een boek.'] },
+        { q: 'Wat is het lijdend voorwerp in: "Papa bakt een taart."?', a: 'een taart', o: ['een taart', 'Papa', 'bakt', 'een'] }
+      ]
+    },
+
+    topo: {
+      1: [
+        { q: 'Hoeveel provincies heeft Nederland?', a: '12', o: ['12', '10', '14', '8'] },
+        { q: 'Wat is de hoofdstad van Nederland?', a: 'Amsterdam', o: ['Amsterdam', 'Rotterdam', 'Den Haag', 'Utrecht'] },
+        { q: 'In welke stad zit de Nederlandse regering?', a: 'Den Haag', o: ['Den Haag', 'Amsterdam', 'Eindhoven', 'Groningen'] },
+        { q: 'Welke zee ligt ten westen van Nederland?', a: 'Noordzee', o: ['Noordzee', 'Middellandse Zee', 'Oostzee', 'Zwarte Zee'] },
+        { q: 'Wat zijn de vier hoofdwindstreken?', a: 'Noord, Oost, Zuid, West', o: ['Noord, Oost, Zuid, West', 'Boven, Onder, Links, Rechts', 'Hoog, Laag, Ver, Dichtbij', 'Land, Zee, Rivier, Berg'] }
+      ],
+      2: [
+        { q: 'Wat is de hoofdstad van Zuid-Holland?', a: 'Den Haag', o: ['Den Haag', 'Rotterdam', 'Leiden', 'Delft'] },
+        { q: 'Wat is de hoofdstad van Noord-Holland?', a: 'Haarlem', o: ['Haarlem', 'Amsterdam', 'Alkmaar', 'Zandvoort'] },
+        { q: 'Wat is de hoofdstad van Utrecht?', a: 'Utrecht', o: ['Utrecht', 'Amersfoort', 'Zeist', 'Nieuwegein'] },
+        { q: 'Wat is de hoofdstad van Flevoland?', a: 'Lelystad', o: ['Lelystad', 'Almere', 'Dronten', 'Urk'] },
+        { q: 'Wat is de hoofdstad van Zeeland?', a: 'Middelburg', o: ['Middelburg', 'Vlissingen', 'Goes', 'Zierikzee'] }
+      ],
+      3: [
+        { q: 'Wat is de hoofdstad van Groningen?', a: 'Groningen', o: ['Groningen', 'Assen', 'Leeuwarden', 'Zwolle'] },
+        { q: 'Wat is de hoofdstad van Friesland?', a: 'Leeuwarden', o: ['Leeuwarden', 'Sneek', 'Assen', 'Heerenveen'] },
+        { q: 'Wat is de hoofdstad van Drenthe?', a: 'Assen', o: ['Assen', 'Emmen', 'Meppel', 'Zwolle'] },
+        { q: 'Wat is de hoofdstad van Overijssel?', a: 'Zwolle', o: ['Zwolle', 'Enschede', 'Deventer', 'Almelo'] },
+        { q: 'Wat is de hoofdstad van Gelderland?', a: 'Arnhem', o: ['Arnhem', 'Nijmegen', 'Apeldoorn', 'Zwolle'] }
+      ],
+      4: [
+        { q: 'Wat is de hoofdstad van Noord-Brabant?', a: "'s-Hertogenbosch (Den Bosch)", o: ["'s-Hertogenbosch (Den Bosch)", 'Eindhoven', 'Breda', 'Tilburg'] },
+        { q: 'Wat is de hoofdstad van Limburg?', a: 'Maastricht', o: ['Maastricht', 'Venlo', 'Heerlen', 'Roermond'] },
+        { q: 'Welke provincie ligt helemaal in het zuiden met heuvels?', a: 'Limburg', o: ['Limburg', 'Friesland', 'Flevoland', 'Groningen'] },
+        { q: 'Welke provincie is de jongste provincie van Nederland (gemaakt van polders)?', a: 'Flevoland', o: ['Flevoland', 'Zeeland', 'Drenthe', 'Utrecht'] },
+        { q: 'Welke grote havenstad ligt in Zuid-Holland?', a: 'Rotterdam', o: ['Rotterdam', 'Eindhoven', 'Groningen', 'Maastricht'] }
+      ],
+      5: [
+        { q: 'Welk eiland is het grootste Nederlandse Waddeneiland?', a: 'Texel', o: ['Texel', 'Vlieland', 'Ameland', 'Schiermonnikoog'] },
+        { q: 'Welke rivier stroomt langs Rotterdam naar de zee?', a: 'De Maas (Nieuwe Maas)', o: ['De Maas (Nieuwe Maas)', 'De Nijl', 'De Seine', 'De Donau'] },
+        { q: 'Welk groot meer ligt in het midden van Nederland (vroeger de Zuiderzee)?', a: 'IJsselmeer', o: ['IJsselmeer', 'Noordzee', 'Waddenzee', 'Veluwemeer'] },
+        { q: 'Hoe heet de lange dijk tussen Noord-Holland en Friesland?', a: 'Afsluitdijk', o: ['Afsluitdijk', 'Deltadijk', 'Noorddijk', 'Waaldijk'] },
+        { q: 'Welke grote rivier splitst zich bij Nederland in de Waal, Nederrijn en IJssel?', a: 'De Rijn', o: ['De Rijn', 'De Schelde', 'De Theems', 'De Loire'] }
+      ],
+      6: [
+        { q: 'Welke twee landen grenzen direct aan Nederland?', a: 'België en Duitsland', o: ['België en Duitsland', 'Frankrijk en Duitsland', 'België en Engeland', 'Duitsland en Denemarken'] },
+        { q: 'Wat is de hoofdstad van België?', a: 'Brussel', o: ['Brussel', 'Antwerpen', 'Gent', 'Brugge'] },
+        { q: 'Wat is de hoofdstad van Duitsland?', a: 'Berlijn', o: ['Berlijn', 'München', 'Hamburg', 'Keulen'] },
+        { q: 'Wat is de hoofdstad van Luxemburg?', a: 'Luxemburg', o: ['Luxemburg', 'Brussel', 'Parijs', 'Bern'] },
+        { q: 'Welk land ligt ten oosten van Nederland?', a: 'Duitsland', o: ['Duitsland', 'België', 'Engeland', 'Denemarken'] }
+      ],
+      7: [
+        { q: 'Wat is de hoofdstad van Frankrijk?', a: 'Parijs', o: ['Parijs', 'Lyon', 'Marseille', 'Nice'] },
+        { q: 'Wat is de hoofdstad van het Verenigd Koninkrijk?', a: 'Londen', o: ['Londen', 'Manchester', 'Dublin', 'Edinburgh'] },
+        { q: 'Wat is de hoofdstad van Spanje?', a: 'Madrid', o: ['Madrid', 'Barcelona', 'Sevilla', 'Lissabon'] },
+        { q: 'Wat is de hoofdstad van Italië?', a: 'Rome', o: ['Rome', 'Milaan', 'Venetië', 'Napels'] },
+        { q: 'Welk land heeft de vorm van een laars op de kaart?', a: 'Italië', o: ['Italië', 'Spanje', 'Griekenland', 'Frankrijk'] }
+      ],
+      8: [
+        { q: 'Wat is de hoofdstad van Oostenrijk?', a: 'Wenen', o: ['Wenen', 'Salzburg', 'Bern', 'Praag'] },
+        { q: 'Wat is de hoofdstad van Griekenland?', a: 'Athene', o: ['Athene', 'Rome', 'Sofia', 'Lissabon'] },
+        { q: 'Wat is de hoofdstad van Zweden?', a: 'Stockholm', o: ['Stockholm', 'Oslo', 'Kopenhagen', 'Helsinki'] },
+        { q: 'Welke hoge bergketen ligt onder andere in Zwitserland, Frankrijk en Oostenrijk?', a: 'De Alpen', o: ['De Alpen', 'De Himalaya', 'De Andes', 'De Veluwe'] },
+        { q: 'Wat is de hoofdstad van Portugal?', a: 'Lissabon', o: ['Lissabon', 'Madrid', 'Porto', 'Rome'] }
+      ],
+      9: [
+        { q: 'In welk werelddeel ligt Nederland?', a: 'Europa', o: ['Europa', 'Azië', 'Afrika', 'Noord-Amerika'] },
+        { q: 'Wat is het grootste werelddeel op aarde?', a: 'Azië', o: ['Azië', 'Europa', 'Australië', 'Afrika'] },
+        { q: 'In welk werelddeel ligt de Sahara-woestijn?', a: 'Afrika', o: ['Afrika', 'Europa', 'Zuid-Amerika', 'Antarctica'] },
+        { q: 'Welk werelddeel is helemaal bedekt met ijs en sneeuw op de Zuidpool?', a: 'Antarctica', o: ['Antarctica', 'Australië', 'Azië', 'Afrika'] },
+        { q: 'In welk werelddeel leven kangoeroes in het wild?', a: 'Australië (Oceanië)', o: ['Australië (Oceanië)', 'Europa', 'Zuid-Amerika', 'Afrika'] }
+      ],
+      10: [
+        { q: 'Welke grote oceaan ligt tussen Europa en Amerika?', a: 'Atlantische Oceaan', o: ['Atlantische Oceaan', 'Indische Oceaan', 'Noordzee', 'Middellandse Zee'] },
+        { q: 'Hoe heet de denkbeeldige lijn precies rond het midden van de aarde?', a: 'De evenaar', o: ['De evenaar', 'De noordpool', 'De horizon', 'De kustlijn'] },
+        { q: 'Wat is de hoofdstad van de Verenigde Staten?', a: 'Washington D.C.', o: ['Washington D.C.', 'New York', 'Los Angeles', 'Chicago'] },
+        { q: 'In welk werelddeel ligt het Amazone-regenwoud?', a: 'Zuid-Amerika', o: ['Zuid-Amerika', 'Afrika', 'Azië', 'Europa'] },
+        { q: 'Wat is de langste rivier van Europa die door 10 landen stroomt?', a: 'De Donau', o: ['De Donau', 'De Maas', 'De Rijn', 'De Theems'] }
+      ]
+    },
+
+    begrijpend: {
+      1: [
+        { story: 'Sam pakt zijn laarzen en zijn regenjas uit de kast. Buiten klettert het water tegen de ramen. Hij wil toch graag met de hond wandelen.', q: 'Wat voor weer is het buiten?', a: 'Het regent', o: ['Het regent', 'Het is heel warm', 'Het sneeuwt', 'De zon schijnt fel'] },
+        { story: 'Mila zet twee borden op tafel en pakt de pindakaas en hagelslag. Daarna schenkt ze twee bekers melk in.', q: 'Wat gaat Mila waarschijnlijk doen?', a: 'Ontbijten of lunchen', o: ['Ontbijten of lunchen', 'Naar bed gaan', 'Zwemmen', 'Huiswerk maken'] },
+        { story: 'De poes miauwt zachtjes bij de achterdeur en krabt tegen het glas. Zodra de deur opengaat, rent ze blij de tuin in.', q: 'Wat wilde de poes?', a: 'Naar buiten', o: ['Naar buiten', 'Slapen op de bank', 'Eten krijgen', 'In bad'] }
+      ],
+      2: [
+        { story: 'Op de camping helpt Noor met het opzetten van de tent. Eerst leggen ze het grondzeil neer. Daarna schuiven ze de stokken door de lussen.', q: 'Wat doen ze als eerste?', a: 'Het grondzeil neerleggen', o: ['Het grondzeil neerleggen', 'De stokken erin schuiven', 'In de tent slapen', 'Koken'] },
+        { story: 'Bram wil een taart bakken voor oma, maar in de koelkast zijn de eieren op. Hij pakt zijn fietssleutel en een boodschappentas.', q: 'Waar gaat Bram naartoe?', a: 'Naar de winkel', o: ['Naar de winkel', 'Naar school', 'Naar het zwembad', 'Naar het bos'] },
+        { story: 'In de herfst verkleuren de bladeren aan de bomen. Ze worden geel, oranje en rood. Als het hard waait, dwarrelen ze naar de grond.', q: 'Waarom vallen de bladeren naar beneden in dit verhaaltje?', a: 'Omdat het hard waait', o: ['Omdat het hard waait', 'Omdat het sneeuwt', 'Omdat vogels ze plukken', 'Omdat de zon schijnt'] }
+      ],
+      3: [
+        { story: 'Tijdens de gymles spelen ze trefbal. Lotte wordt geraakt op haar been, dus zij moet even aan de zijkant wachten. Gelukkig vangt haar teamgenoot meteen een bal, zodat ze weer mee mag doen.', q: 'Waarom mag Lotte weer meedoen?', a: 'Omdat een teamgenoot een bal vangt', o: ['Omdat een teamgenoot een bal vangt', 'Omdat de les voorbij is', 'Omdat ze zelf een bal gooit', 'Omdat de juf fluit'] },
+        { story: 'De egel slaapt overdag onder een hoop droge bladeren. Pas als het donker wordt, gaat hij op zoek naar slakken en insecten.', q: 'Wanneer zoekt een egel zijn eten?', a: 'Als het donker is', o: ['Als het donker is', 'Midden op de dag', 'Alleen in de ochtend', 'Alleen als het regent'] },
+        { story: 'Opa heeft een moestuin achter zijn huis. Hij geeft de tomatenplanten elke avond water, zodat ze goed groeien.', q: 'Waarom geeft opa de planten water?', a: 'Zodat ze goed groeien', o: ['Zodat ze goed groeien', 'Omdat het regent', 'Om de bladeren schoon te wassen', 'Omdat de tomaten op zijn'] }
+      ],
+      4: [
+        { story: 'Eerst was Daan best zenuwachtig voor zijn spreekbeurt over dolfijnen. Maar toen hij de foto’s liet zien, luisterde de hele klas ademloos. Na afloop kreeg hij een groot applaus.', q: 'Hoe voelde Daan zich aan het begin?', a: 'Zenuwachtig', o: ['Zenuwachtig', 'Boos', 'Verveeld', 'Slaperig'] },
+        { story: 'Bijen zijn heel belangrijk voor de natuur. Terwijl ze nectar uit bloemen halen, nemen ze stuifmeel mee naar andere bloemen. Daardoor kunnen er later appels en aardbeien groeien.', q: 'Wat is de hoofdgedachte van dit stukje?', a: 'Bijen helpen bloemen en fruit groeien', o: ['Bijen helpen bloemen en fruit groeien', 'Bijen zijn gevaarlijk', 'Appels zijn lekkerder dan aardbeien', 'Bloemen groeien alleen in de winter'] },
+        { story: 'In het museum hangt een bordje: "Alleen kijken, niet aanraken." Oude schilderijen kunnen namelijk beschadigen door het vet op onze vingers.', q: 'Waarom mag je de schilderijen niet aanraken?', a: 'Ze kunnen beschadigen door vet op vingers', o: ['Ze kunnen beschadigen door vet op vingers', 'De verf is nog nat', 'Ze hangen te hoog', 'Ze zijn te zwaar'] }
+      ],
+      5: [
+        { story: 'Sanne en haar broertje bouwen een hut van dekens in de woonkamer. Hij zakt twee keer in elkaar, maar met twee extra stoelen blijft het dak eindelijk staan.', q: 'Waar slaat het woord "Hij" in de tweede zin op?', a: 'De hut', o: ['De hut', 'Haar broertje', 'De woonkamer', 'Een stoel'] },
+        { story: 'In Frankrijk rijden veel gezinnen in de zomer naar het zuiden. Op zwarte zaterdagen is het erg druk op de snelweg. Daarom vertrekken sommige mensen al op vrijdag of vroeg in de ochtend.', q: 'Waarom vertrekken sommige mensen vroeg?', a: 'Om de drukte op de snelweg te vermijden', o: ['Om de drukte op de snelweg te vermijden', 'Omdat de camping anders dicht is', 'Omdat het dan regent', 'Omdat ze niet van rijden houden'] },
+        { story: 'Een kameleon kan van kleur veranderen. Veel mensen denken dat hij dat alleen doet om zich te verstoppen, maar hij doet het ook als hij het warm of koud heeft of als hij boos is.', q: 'Welke uitspraak klopt volgens de tekst?', a: 'Een kameleon verkleurt niet alleen om zich te verstoppen', o: ['Een kameleon verkleurt niet alleen om zich te verstoppen', 'Een kameleon wordt altijd blauw', 'Een kameleon verkleurt alleen in het donker', 'Een kameleon kan niet van kleur veranderen'] }
+      ],
+      6: [
+        { story: 'Water uit de kraan in Nederland is heel schoon. Waterbedrijven halen het onder andere uit de duinen en zuiveren het zorgvuldig. Daardoor kun je het gewoon direct drinken zonder het eerst te koken.', q: 'Waarom hoef je kraanwater in Nederland niet eerst te koken?', a: 'Omdat het al zorgvuldig gezuiverd is', o: ['Omdat het al zorgvuldig gezuiverd is', 'Omdat het uit de zee komt', 'Omdat het koud is', 'Omdat het uit flessen komt'] },
+        { story: 'Vroeger gebruikten mensen kaarten van papier om de weg te vinden. Tegenwoordig helpt een navigatiesysteem in de auto. Toch nemen wandelaars in de bergen nog steeds vaak een papieren kaart mee, voor het geval de batterij leeg raakt.', q: 'Waarom nemen bergwandelaars nog een papieren kaart mee?', a: 'Voor als de batterij leeg raakt', o: ['Voor als de batterij leeg raakt', 'Omdat papieren kaarten zwaarder zijn', 'Omdat navigatie verboden is', 'Om vuur mee te maken'] },
+        { story: 'Pinguïns zijn vogels, maar ze kunnen niet vliegen. Hun vleugels zijn veranderd in sterke flippers. Daarmee zwemmen ze razendsnel door het koude water om vis te vangen.', q: 'Waarvoor gebruiken pinguïns hun vleugels?', a: 'Om snel te zwemmen', o: ['Om snel te zwemmen', 'Om hoog te vliegen', 'Om nesten in bomen te bouwen', 'Om op het ijs te rennen'] }
+      ],
+      7: [
+        { story: 'Veel huizen hebben zonnepanelen op het dak. Die zetten zonlicht om in elektriciteit. Als de zon fel schijnt, wekken ze soms zelfs meer stroom op dan het gezin op dat moment gebruikt.', q: 'Wat gebeurt er op een heel zonnige dag soms met de stroom?', a: 'Er wordt meer stroom opgewekt dan het gezin direct gebruikt', o: ['Er wordt meer stroom opgewekt dan het gezin direct gebruikt', 'De panelen gaan uit', 'De stroom raakt meteen op', 'Het huis wordt donker'] },
+        { story: 'Bij het bakken van brood is gist een belangrijk ingrediënt. Gist maakt kleine belletjes lucht in het deeg. Daardoor rijst het deeg en wordt het brood lekker luchtig in plaats van hard en plat.', q: 'Wat zou er gebeuren zonder gist?', a: 'Het brood blijft harder en platter', o: ['Het brood blijft harder en platter', 'Het brood wordt zoeter', 'Het brood verbrandt meteen', 'Het brood wordt groter'] },
+        { story: 'De schildpad trekt bij gevaar zijn kop en poten in zijn schild. Dat schild is zo hard dat veel roofdieren er niet doorheen kunnen bijten. Zo beschermt hij zichzelf, ook al kan hij niet hard wegrennen.', q: 'Hoe beschermt de schildpad zichzelf?', a: 'Door zich in zijn harde schild terug te trekken', o: ['Door zich in zijn harde schild terug te trekken', 'Door heel hard weg te rennen', 'Door in een boom te klimmen', 'Door hard te brullen'] }
+      ],
+      8: [
+        { story: 'Tijdens een speurtocht gebruikten de kinderen een kompas. De rode naald wijst altijd naar het noorden. Omdat hun kaart naar het noorden lag gedraaid, wisten ze precies welk bospad ze moesten kiezen.', q: 'Wat wijst de rode naald van een kompas aan?', a: 'Het noorden', o: ['Het noorden', 'Het zuiden', 'De dichtstbijzijnde weg', 'Het startpunt'] },
+        { story: 'Een 3D-printer werkt heel anders dan een gewone printer. In plaats van inkt op papier, smelt hij een dunne draad plastic en legt die laagje voor laagje op elkaar. Zo ontstaat langzaam een echt voorwerp.', q: 'Hoe bouwt een 3D-printer een voorwerp op?', a: 'Laagje voor laagje met gesmolten plastic', o: ['Laagje voor laagje met gesmolten plastic', 'Met verf op papier', 'Door hout te zagen', 'Met water en klei'] },
+        { story: 'Hoewel de woestijn overdag snikheet kan zijn, koelt het er ’s nachts vaak sterk af. Dat komt doordat er bijna geen wolken zijn die de warmte vasthouden.', q: 'Waarom wordt het ’s nachts koud in de woestijn?', a: 'Er zijn bijna geen wolken die de warmte vasthouden', o: ['Er zijn bijna geen wolken die de warmte vasthouden', 'Het regent er elke nacht', 'Er ligt altijd sneeuw', 'De zon gaat er niet onder'] }
+      ],
+      9: [
+        { story: 'Vleermuizen vliegen in het donker zonder ergens tegenaan te botsen. Ze maken hele hoge geluidjes die mensen niet kunnen horen. Aan de echo die terugkaatst, horen ze precies waar een boom of een insect is.', q: 'Hoe weten vleermuizen in het donker waar een insect vliegt?', a: 'Door de echo van hun hoge geluidjes', o: ['Door de echo van hun hoge geluidjes', 'Omdat ze hele grote ogen hebben', 'Door te ruiken', 'Door het maanlicht'] },
+        { story: 'Plastic in de oceaan is een groot probleem voor zeedieren. Schildpadden denken soms dat een drijvende plastic zak een kwal is en eten hem op. Daarom ruimen vrijwilligers steeds vaker stranden op.', q: 'Waarom eten schildpadden soms per ongeluk plastic zakken?', a: 'Omdat ze denken dat het een kwal is', o: ['Omdat ze denken dat het een kwal is', 'Omdat ze plastic lekker vinden', 'Omdat ze geen honger hebben', 'Omdat er geen water is'] },
+        { story: 'Wie een nieuw instrument leert spelen, merkt dat het in het begin lastig is. Je vingers moeten wennen aan de nieuwe bewegingen. Maar door elke week een paar keer kort te oefenen, gaat het steeds vloeiender.', q: 'Wat is de beste tip volgens deze tekst?', a: 'Regelmatig en kort oefenen', o: ['Regelmatig en kort oefenen', 'Alleen één keer per maand lang oefenen', 'Stoppen als het lastig is', 'Meteen een concert geven'] }
+      ],
+      10: [
+        { story: 'Nederland ligt voor een groot deel onder de zeespiegel. Zonder dijken, duinen en gemalen zou veel land onder water lopen. Gemalen pompen overtollig regenwater weg naar rivieren en de zee, zodat onze voeten droog blijven.', q: 'Wat is de taak van een gemaal?', a: 'Overtollig water wegpompen', o: ['Overtollig water wegpompen', 'Zand op het strand leggen', 'Drinkwater in flessen doen', 'Schepen tegenhouden'] },
+        { story: 'Wanneer je een tekst samenvat, laat je kleine details en voorbeelden weg. Je schrijft alleen de belangrijkste punten in je eigen woorden op. Zo kun je later sneller herhalen waar de tekst over ging.', q: 'Wat laat je weg bij een samenvatting?', a: 'Kleine details en voorbeelden', o: ['Kleine details en voorbeelden', 'De belangrijkste punten', 'Het onderwerp van de tekst', 'Je eigen woorden'] },
+        { story: 'Sommige dieren houden een winterslaap omdat er in de koude maanden weinig voedsel is. Hun hartslag gaat omlaag en hun lichaamstemperatuur zakt. Zo verbruiken ze heel weinig energie tot de lente weer begint.', q: 'Waarom vertraagt de hartslag tijdens een winterslaap?', a: 'Om heel weinig energie te verbruiken', o: ['Om heel weinig energie te verbruiken', 'Omdat het dier wakker wil worden', 'Om sneller te kunnen rennen', 'Omdat er veel voedsel is'] }
+      ]
+    },
+
+    engels: {
+      1: [
+        { q: 'Wat betekent het Engelse woord "red"?', en: 'red', a: 'rood', o: ['rood', 'blauw', 'groen', 'geel'] },
+        { q: 'Wat betekent "blue"?', en: 'blue', a: 'blauw', o: ['blauw', 'zwart', 'wit', 'paars'] },
+        { q: 'Welk getal is "seven"?', en: 'seven', a: '7', o: ['7', '6', '8', '11'] },
+        { q: 'Welk getal is "twelve"?', en: 'twelve', a: '12', o: ['12', '2', '20', '10'] },
+        { q: 'Wat betekent "green"?', en: 'green', a: 'groen', o: ['groen', 'grijs', 'oranje', 'bruin'] }
+      ],
+      2: [
+        { q: 'Welk dier is een "dog"?', en: 'dog', a: 'hond', o: ['hond', 'kat', 'paard', 'vogel'] },
+        { q: 'Welk dier is een "bird"?', en: 'bird', a: 'vogel', o: ['vogel', 'vis', 'konijn', 'koe'] },
+        { q: 'Welk dier is een "horse"?', en: 'horse', a: 'paard', o: ['paard', 'schaap', 'varken', 'eend'] },
+        { q: 'Welk dier is een "rabbit"?', en: 'rabbit', a: 'konijn', o: ['konijn', 'muis', 'hond', 'kip'] },
+        { q: 'Welk dier is een "fish"?', en: 'fish', a: 'vis', o: ['vis', 'kikker', 'kat', 'beer'] }
+      ],
+      3: [
+        { q: 'Wat betekent "mother"?', en: 'mother', a: 'moeder', o: ['moeder', 'vader', 'zus', 'oma'] },
+        { q: 'Wat betekent "sister"?', en: 'sister', a: 'zus', o: ['zus', 'broer', 'tante', 'vriendin'] },
+        { q: 'Wat betekent "kitchen"?', en: 'kitchen', a: 'keuken', o: ['keuken', 'slaapkamer', 'tuin', 'badkamer'] },
+        { q: 'Wat betekent "garden"?', en: 'garden', a: 'tuin', o: ['tuin', 'zolder', 'kamer', 'deur'] },
+        { q: 'Wat betekent "brother"?', en: 'brother', a: 'broer', o: ['broer', 'opa', 'oom', 'vader'] }
+      ],
+      4: [
+        { q: 'Wat betekent "bread"?', en: 'bread', a: 'brood', o: ['brood', 'kaas', 'melk', 'appel'] },
+        { q: 'Wat betekent "cheese"?', en: 'cheese', a: 'kaas', o: ['kaas', 'boter', 'ei', 'soep'] },
+        { q: 'Wat betekent "strawberry"?', en: 'strawberry', a: 'aardbei', o: ['aardbei', 'druif', 'banaan', 'peer'] },
+        { q: 'Wat betekent "water"?', en: 'water', a: 'water', o: ['water', 'sap', 'thee', 'melk'] },
+        { q: 'Wat betekent "ice cream"?', en: 'ice cream', a: 'ijsje', o: ['ijsje', 'koekje', 'taart', 'snoep'] }
+      ],
+      5: [
+        { q: 'Wat betekent "teacher"?', en: 'teacher', a: 'juf of meester', o: ['juf of meester', 'leerling', 'boek', 'schooltas'] },
+        { q: 'Wat betekent "pencil"?', en: 'pencil', a: 'potlood', o: ['potlood', 'gum', 'liniaal', 'schrift'] },
+        { q: 'Wat betekent "swimming"?', en: 'swimming', a: 'zwemmen', o: ['zwemmen', 'fietsen', 'tekenen', 'lezen'] },
+        { q: 'Wat betekent "bicycle"?', en: 'bicycle', a: 'fiets', o: ['fiets', 'auto', 'trein', 'boot'] },
+        { q: 'Wat betekent "reading"?', en: 'reading', a: 'lezen', o: ['lezen', 'schrijven', 'zingen', 'rennen'] }
+      ],
+      6: [
+        { q: 'Welke dag is "Monday"?', en: 'Monday', a: 'maandag', o: ['maandag', 'dinsdag', 'woensdag', 'zondag'] },
+        { q: 'Welke dag is "Friday"?', en: 'Friday', a: 'vrijdag', o: ['vrijdag', 'donderdag', 'zaterdag', 'maandag'] },
+        { q: 'Welk seizoen is "summer"?', en: 'summer', a: 'zomer', o: ['zomer', 'winter', 'lente', 'herfst'] },
+        { q: 'Welk seizoen is "autumn"?', en: 'autumn', a: 'herfst', o: ['herfst', 'lente', 'zomer', 'winter'] },
+        { q: 'Wat betekent "sunny"?', en: 'sunny', a: 'zonnig', o: ['zonnig', 'regenachtig', 'winderig', 'koud'] }
+      ],
+      7: [
+        { q: 'Wat betekent "shoes"?', en: 'shoes', a: 'schoenen', o: ['schoenen', 'sokken', 'broek', 'jas'] },
+        { q: 'Wat betekent "jacket"?', en: 'jacket', a: 'jas', o: ['jas', 'trui', 'muts', 'jurk'] },
+        { q: 'Welk lichaamsdeel is "head"?', en: 'head', a: 'hoofd', o: ['hoofd', 'hand', 'voet', 'knie'] },
+        { q: 'Welk lichaamsdeel is "eyes"?', en: 'eyes', a: 'ogen', o: ['ogen', 'oren', 'neus', 'mond'] },
+        { q: 'Wat betekent "trousers"?', en: 'trousers', a: 'broek', o: ['broek', 'shirt', 'sjaal', 'schoenen'] }
+      ],
+      8: [
+        { q: 'Luister en vertaal: "I live in the Netherlands."', en: 'I live in the Netherlands.', a: 'Ik woon in Nederland.', o: ['Ik woon in Nederland.', 'Ik ga naar school.', 'Ik heb een kat.', 'Ik spreek Engels.'] },
+        { q: 'Wat betekent: "My name is Lynn."?', en: 'My name is Lynn.', a: 'Mijn naam is Lynn.', o: ['Mijn naam is Lynn.', 'Ik ben elf jaar.', 'Ik vind tekenen leuk.', 'Waar is mijn tas?'] },
+        { q: 'Wat betekent: "I like camping."?', en: 'I like camping.', a: 'Ik houd van kamperen.', o: ['Ik houd van kamperen.', 'Ik heb een tent.', 'Ik ga slapen.', 'Ik ga zwemmen.'] },
+        { q: 'Wat betekent: "Good morning!"?', en: 'Good morning!', a: 'Goedemorgen!', o: ['Goedemorgen!', 'Goedenacht!', 'Tot ziens!', 'Dank je wel!'] },
+        { q: 'Wat betekent: "Thank you very much."?', en: 'Thank you very much.', a: 'Heel erg bedankt.', o: ['Heel erg bedankt.', 'Alsjeblieft.', 'Geen probleem.', 'Tot morgen.'] }
+      ],
+      9: [
+        { q: 'Wat betekent: "How old are you?"?', en: 'How old are you?', a: 'Hoe oud ben jij?', o: ['Hoe oud ben jij?', 'Hoe heet jij?', 'Waar woon jij?', 'Hoe gaat het?'] },
+        { q: 'Wat betekent: "Where is the swimming pool?"?', en: 'Where is the swimming pool?', a: 'Waar is het zwembad?', o: ['Waar is het zwembad?', 'Hoe laat gaat het zwembad open?', 'Mag ik zwemmen?', 'Is het water koud?'] },
+        { q: 'Wat is een goed antwoord op: "How are you?"?', en: 'How are you?', a: 'I am fine, thank you!', o: ['I am fine, thank you!', 'My cat is black.', 'It is Monday.', 'Blue and green.'] },
+        { q: 'Wat betekent: "Can I have an ice cream, please?"?', en: 'Can I have an ice cream, please?', a: 'Mag ik een ijsje, alsjeblieft?', o: ['Mag ik een ijsje, alsjeblieft?', 'Waar kan ik ijs kopen?', 'Ik lust geen ijs.', 'Het ijsje is koud.'] },
+        { q: 'Wat betekent: "What time is it?"?', en: 'What time is it?', a: 'Hoe laat is het?', o: ['Hoe laat is het?', 'Welke dag is het?', 'Wat voor weer is het?', 'Hoeveel kost het?'] }
+      ],
+      10: [
+        { q: 'Luister goed: "Yesterday we went to the beach." Waar gingen ze gisteren heen?', en: 'Yesterday we went to the beach.', a: 'Naar het strand', o: ['Naar het strand', 'Naar het bos', 'Naar school', 'Naar de winkel'] },
+        { q: 'Luister goed: "She has a small brown dog." Wat voor hond heeft zij?', en: 'She has a small brown dog.', a: 'Een kleine bruine hond', o: ['Een kleine bruine hond', 'Een grote zwarte hond', 'Een kleine witte kat', 'Twee bruine honden'] },
+        { q: 'Luister goed: "We are going to France this summer." Wanneer gaan ze naar Frankrijk?', en: 'We are going to France this summer.', a: 'Deze zomer', o: ['Deze zomer', 'Volgende winter', 'Gisteren', 'In de herfst'] },
+        { q: 'Luister goed: "Please open your book on page ten." Wat moet je doen?', en: 'Please open your book on page ten.', a: 'Je boek openen op bladzijde 10', o: ['Je boek openen op bladzijde 10', 'Je boek dichtdoen', 'Tien woorden schrijven', 'Naar buiten gaan'] },
+        { q: 'Luister goed: "See you tomorrow at nine o’clock!" Hoe laat zien ze elkaar morgen?', en: 'See you tomorrow at nine o clock!', a: 'Om negen uur', o: ['Om negen uur', 'Om tien uur', 'Om acht uur', 'Vanmiddag'] }
+      ]
+    }
+  };
+
+  function getQuestionsFor(subjectId, level, count) {
+    if (subjectId === 'rekenen') {
+      const list = [];
+      for (let i = 0; i < count; i++) list.push(generateMathQuestion(level));
+      return list;
+    }
+    const pool = (BANK[subjectId] && BANK[subjectId][level]) ? BANK[subjectId][level] : BANK[subjectId][1];
+    const shuffled = shuffle(pool);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const item = shuffled[i % shuffled.length];
+      out.push({
+        subject: subjectId,
+        level: level,
+        story: item.story || null,
+        q: item.q,
+        en: item.en || null,
+        answer: item.a,
+        options: shuffle(item.o)
+      });
+    }
+    return out;
+  }
+
+  /* ==================== HALFJAAR LEERPAD (78 DAYS) ==================== */
+  function getDayPlan(dayNum) {
+    // dayNum 1..78 -> level 1..10 gradually
+    const level = Math.min(10, Math.floor((dayNum - 1) / 8) + 1);
+    const dayInWeek = ((dayNum - 1) % 3) + 1;
+    let subjects;
+    if (dayInWeek === 1) subjects = ['rekenen', 'lezen', 'spelling'];
+    else if (dayInWeek === 2) subjects = ['taal', 'begrijpend', 'engels'];
+    else subjects = ['rekenen', 'topo', 'engels'];
+    return { dayNum, level, subjects };
+  }
+
+  function buildDayQuestions(dayNum) {
+    const plan = getDayPlan(dayNum);
+    let qs = [];
+    plan.subjects.forEach(sub => {
+      qs = qs.concat(getQuestionsFor(sub, plan.level, 2));
+    });
+    return qs; // 6 questions per lesson day
+  }
+
+  /* ==================== UI STATE & RENDERING ==================== */
+  let currentTab = 'pad';
+  let selectedFreeSubject = null;
+  let selectedFreeLevel = 1;
+
+  let quiz = {
+    mode: 'free', // 'day' or 'free'
+    dayNum: null,
+    subjectId: null,
+    level: 1,
+    questions: [],
+    index: 0,
+    earnedStars: 0,
+    answeredCurrent: false,
+    firstTry: true
+  };
+
+  function updateHeader() {
+    document.getElementById('starDisplay').textContent = `⭐ ${state.stars} sterren`;
+    document.body.classList.toggle('calm-mode', !!state.calmMode);
+    document.body.classList.toggle('dyslexia-mode', !!state.dyslexiaMode);
+    document.getElementById('calmBtn').classList.toggle('active', !!state.calmMode);
+    document.getElementById('dyslexiaBtn').classList.toggle('active', !!state.dyslexiaMode);
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.getElementById('quizView').classList.add('hidden');
+    document.getElementById('resultView').classList.add('hidden');
+    document.getElementById('mainNav').classList.remove('hidden');
+
+    document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+    document.getElementById('tab-' + tab).classList.remove('hidden');
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+
+    if (tab === 'pad') renderPad();
+    if (tab === 'vrij') renderFree();
+    if (tab === 'eiland') renderIsland();
+    if (tab === 'stickers') renderStickers();
+    if (tab === 'ouders') renderParents();
+  }
+
+  function getNextIncompleteDay() {
+    for (let d = 1; d <= 78; d++) {
+      if (!state.completedDays.includes(d)) return d;
+    }
+    return 78;
+  }
+
+  function renderPad() {
+    const doneCount = state.completedDays.length;
+    const pct = Math.round((doneCount / 78) * 100);
+    document.getElementById('padSummaryText').textContent = `${doneCount} van de 78 lesdagen afgerond (${pct}%)`;
+    document.getElementById('padProgressFill').style.width = pct + '%';
+
+    const nextDay = getNextIncompleteDay();
+    const nextWeek = Math.ceil(nextDay / 3);
+    const nextDayInW = ((nextDay - 1) % 3) + 1;
+    const btn = document.getElementById('startNextDayBtn');
+    btn.textContent = doneCount >= 78
+      ? '🎉 Alle 78 lesdagen klaar! Herhaal dag 78'
+      : `▶ Start Week ${nextWeek} · Dag ${nextDayInW} (Level ${getDayPlan(nextDay).level})`;
+    btn.onclick = () => startDayQuiz(nextDay);
+
+    const grid = document.getElementById('weekGrid');
+    grid.innerHTML = '';
+    for (let w = 1; w <= 26; w++) {
+      const firstDay = (w - 1) * 3 + 1;
+      const lvl = getDayPlan(firstDay).level;
+      const card = document.createElement('div');
+      card.className = 'week-card';
+      card.innerHTML = `<div class="week-header"><span>Week ${w}</span><span class="badge">Level ${lvl}</span></div>`;
+      const row = document.createElement('div');
+      row.className = 'day-row';
+      for (let d = 0; d < 3; d++) {
+        const dayNum = firstDay + d;
+        const isDone = state.completedDays.includes(dayNum);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'day-btn' + (isDone ? ' done' : '') + (dayNum === nextDay && !isDone ? ' next-up' : '');
+        b.textContent = isDone ? `✓ Dag ${d + 1}` : `Dag ${d + 1}`;
+        b.onclick = () => startDayQuiz(dayNum);
+        row.appendChild(b);
+      }
+      card.appendChild(row);
+      grid.appendChild(card);
+    }
+  }
+
+  function renderFree() {
+    const grid = document.getElementById('subjectGrid');
+    grid.innerHTML = '';
+    SUBJECTS.forEach(sub => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'subject-card' + (selectedFreeSubject === sub.id ? ' selected' : '');
+      const count = state.subjectStats[sub.id] || 0;
+      card.innerHTML = `
+        <span class="subject-emoji">${sub.emoji}</span>
+        <span class="subject-title">${sub.name}</span>
+        <span class="subject-meta">${sub.desc}</span>
+        <span class="subject-meta">⭐ ${count} goed beantwoord</span>
+      `;
+      card.onclick = () => {
+        selectedFreeSubject = sub.id;
+        renderFree();
+        renderLevelPicker(sub);
+      };
+      grid.appendChild(card);
+    });
+  }
+
+  function renderLevelPicker(sub) {
+    const picker = document.getElementById('levelPickerCard');
+    picker.classList.remove('hidden');
+    document.getElementById('selectedSubjectTitle').textContent = `${sub.emoji} ${sub.name} — Kies een niveau`;
+    const grid = document.getElementById('levelGrid');
+    grid.innerHTML = '';
+    for (let lvl = 1; lvl <= 10; lvl++) {
+      const key = `${sub.id}_${lvl}`;
+      const isDone = !!state.completedLevels[key];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'level-btn' + (selectedFreeLevel === lvl ? ' selected' : '') + (isDone && selectedFreeLevel !== lvl ? ' done' : '');
+      b.textContent = isDone ? `Lvl ${lvl} ★` : `Lvl ${lvl}`;
+      b.onclick = () => {
+        selectedFreeLevel = lvl;
+        renderLevelPicker(sub);
+      };
+      grid.appendChild(b);
+    }
+    document.getElementById('startFreeBtn').onclick = () => startFreeQuiz(sub.id, selectedFreeLevel);
+  }
+
+  function renderIsland() {
+    const ground = document.getElementById('islandGround');
+    ground.innerHTML = '';
+    let nextLocked = null;
+    ISLAND_ITEMS.forEach(item => {
+      const unlocked = state.stars >= item.stars;
+      if (!unlocked && !nextLocked) nextLocked = item;
+      const div = document.createElement('div');
+      div.className = 'island-item' + (unlocked ? '' : ' locked');
+      div.innerHTML = `<span class="ico">${item.icon}</span><span>${item.name}</span><small>${unlocked ? 'Vrijgespeeld' : item.stars + ' ⭐'}</small>`;
+      ground.appendChild(div);
+    });
+    const info = document.getElementById('islandNextInfo');
+    info.textContent = nextLocked
+      ? `Nog ${nextLocked.stars - state.stars} sterren tot: ${nextLocked.icon} ${nextLocked.name}`
+      : '🎉 Je hele Kampeer-eiland is compleet!';
+  }
+
+  function renderStickers() {
+    const grid = document.getElementById('stickerGrid');
+    grid.innerHTML = '';
+    STICKERS.forEach(st => {
+      const ok = st.check(state);
+      const div = document.createElement('div');
+      div.className = 'sticker-card ' + (ok ? 'unlocked' : 'locked');
+      div.innerHTML = `<div class="sticker-ico">${st.icon}</div><div style="font-weight:700;">${st.name}</div><small>${ok ? 'Verdiend!' : 'Nog op slot'}</small>`;
+      grid.appendChild(div);
+    });
+  }
+
+  function renderParents() {
+    const stats = document.getElementById('parentStats');
+    stats.innerHTML = `
+      <div class="stat-box"><div class="stat-num">${state.stars}</div><div>Totaal sterren</div></div>
+      <div class="stat-box"><div class="stat-num">${state.completedDays.length} / 78</div><div>Lesdagen klaar</div></div>
+      <div class="stat-box"><div class="stat-num">${state.totalAnswered}</div><div>Vragen goed opgelost</div></div>
+    `;
+
+    const list = document.getElementById('subjectProgressList');
+    list.innerHTML = '<h3 style="margin:0 0 8px;">Voortgang per vak</h3>';
+    SUBJECTS.forEach(sub => {
+      const count = state.subjectStats[sub.id] || 0;
+      const doneLvls = Object.keys(state.completedLevels).filter(k => k.startsWith(sub.id + '_')).length;
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);';
+      row.innerHTML = `<span>${sub.emoji} ${sub.name}</span><span>${count} vragen goed · ${doneLvls}/10 levels vrij</span>`;
+      list.appendChild(row);
+    });
+  }
+
+  /* ==================== QUIZ ENGINE ==================== */
+  function startDayQuiz(dayNum) {
+    quiz = {
+      mode: 'day',
+      dayNum: dayNum,
+      subjectId: null,
+      level: getDayPlan(dayNum).level,
+      questions: buildDayQuestions(dayNum),
+      index: 0,
+      earnedStars: 0,
+      answeredCurrent: false,
+      firstTry: true
+    };
+    openQuizView();
+  }
+
+  function startFreeQuiz(subjectId, level) {
+    quiz = {
+      mode: 'free',
+      dayNum: null,
+      subjectId: subjectId,
+      level: level,
+      questions: getQuestionsFor(subjectId, level, 5),
+      index: 0,
+      earnedStars: 0,
+      answeredCurrent: false,
+      firstTry: true
+    };
+    openQuizView();
+  }
+
+  function openQuizView() {
+    document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+    document.getElementById('resultView').classList.add('hidden');
+    document.getElementById('mainNav').classList.add('hidden');
+    document.getElementById('quizView').classList.remove('hidden');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = quiz.questions[quiz.index];
+    const subObj = SUBJECTS.find(s => s.id === q.subject);
+    quiz.answeredCurrent = false;
+    quiz.firstTry = true;
+
+    document.getElementById('quizMetaBadge').textContent = `${subObj.emoji} ${subObj.name} · Level ${q.level}`;
+    document.getElementById('quizCountBadge').textContent = `Vraag ${quiz.index + 1} van ${quiz.questions.length}`;
+    document.getElementById('quizProgressFill').style.width = `${Math.round((quiz.index / quiz.questions.length) * 100)}%`;
+
+    const storyBox = document.getElementById('storyBox');
+    if (q.story) {
+      storyBox.classList.remove('hidden');
+      storyBox.innerHTML = `<div style="margin-bottom:8px;">${q.story}</div><button class="btn btn-soft" id="speakStoryBtn" type="button" style="min-height:38px; padding:6px 12px;">🔊 Lees verhaaltje voor</button>`;
+      document.getElementById('speakStoryBtn').onclick = () => speakText(q.story, 'nl-NL');
+    } else {
+      storyBox.classList.add('hidden');
+    }
+
+    document.getElementById('questionText').textContent = q.q;
+    document.getElementById('speakQuestionBtn').onclick = () => speakText(q.q, 'nl-NL');
+
+    const enBtn = document.getElementById('speakEnglishBtn');
+    if (q.en) {
+      enBtn.classList.remove('hidden');
+      enBtn.onclick = () => speakText(q.en, 'en-GB');
+    } else {
+      enBtn.classList.add('hidden');
+    }
+
+    const scratchToggle = document.getElementById('toggleScratchBtn');
+    const scratchWrap = document.getElementById('scratchpadWrap');
+    if (q.subject === 'rekenen') {
+      scratchToggle.classList.remove('hidden');
+    } else {
+      scratchToggle.classList.add('hidden');
+      scratchWrap.classList.add('hidden');
+    }
+    clearCanvas();
+
+    const fb = document.getElementById('feedbackBox');
+    fb.className = 'feedback-box';
+    fb.textContent = '';
+
+    document.getElementById('nextQuestionBtn').classList.add('hidden');
+
+    const optGrid = document.getElementById('optionsGrid');
+    optGrid.innerHTML = '';
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.innerHTML = `<span>${opt}</span>`;
+      btn.onclick = () => handleAnswer(btn, opt, q);
+      optGrid.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(btn, chosen, q) {
+    if (quiz.answeredCurrent) return;
+    const fb = document.getElementById('feedbackBox');
+
+    if (chosen === q.answer) {
+      quiz.answeredCurrent = true;
+      btn.classList.add('correct');
+      document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+      const gain = quiz.firstTry ? 1 : 1;
+      quiz.earnedStars += gain;
+      state.stars += gain;
+      state.totalAnswered += 1;
+      state.subjectStats[q.subject] = (state.subjectStats[q.subject] || 0) + 1;
+      saveState();
+
+      fb.className = 'feedback-box ok';
+      fb.textContent = quiz.firstTry ? '⭐ Super goed gedaan! Je verdient een ster.' : '⭐ Goed opgelost! Fijn dat je hebt doorgezet.';
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      nextBtn.textContent = quiz.index + 1 < quiz.questions.length ? 'Volgende vraag →' : 'Afronden 🌟';
+      nextBtn.classList.remove('hidden');
+    } else {
+      quiz.firstTry = false;
+      btn.classList.add('wrong');
+      btn.disabled = true;
+      fb.className = 'feedback-box try';
+      fb.textContent = 'Bijna! Probeer gerust nog een keer.';
+    }
+  }
+
+  function finishQuiz() {
+    if (quiz.mode === 'day' && quiz.dayNum) {
+      if (!state.completedDays.includes(quiz.dayNum)) {
+        state.completedDays.push(quiz.dayNum);
+        state.stars += 2; // bonus for completing a lesson day
+        quiz.earnedStars += 2;
+      }
+    } else if (quiz.mode === 'free' && quiz.subjectId) {
+      state.completedLevels[`${quiz.subjectId}_${quiz.level}`] = true;
+    }
+    saveState();
+
+    document.getElementById('quizView').classList.add('hidden');
+    document.getElementById('resultView').classList.remove('hidden');
+    document.getElementById('resultTitle').textContent = 'Knap gedaan, Lynn!';
+    document.getElementById('resultText').textContent =
+      `Je hebt deze ronde afgerond en ${quiz.earnedStars} sterren verdiend. Je hebt nu in totaal ${state.stars} sterren!`;
+  }
+
+  /* ==================== SCRATCHPAD CANVAS ==================== */
+  const canvas = document.getElementById('scratchCanvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
+  let eraseMode = false;
+
+  function clearCanvas() {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  clearCanvas();
+
+  function getCanvasPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (canvas.width / rect.width),
+      y: (e.clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    drawing = true;
+    canvas.setPointerCapture(e.pointerId);
+    const pos = getCanvasPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drawing) return;
+    const pos = getCanvasPos(e);
+    ctx.lineWidth = eraseMode ? 22 : 4;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = eraseMode ? '#ffffff' : '#223028';
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+  });
+
+  canvas.addEventListener('pointerup', () => { drawing = false; });
+  canvas.addEventListener('pointercancel', () => { drawing = false; });
+
+  document.getElementById('toggleScratchBtn').onclick = () => {
+    document.getElementById('scratchpadWrap').classList.toggle('hidden');
+  };
+  document.getElementById('penBtn').onclick = () => { eraseMode = false; };
+  document.getElementById('eraserBtn').onclick = () => { eraseMode = true; };
+  document.getElementById('clearCanvasBtn').onclick = clearCanvas;
+
+  /* ==================== EVENT WIRING ==================== */
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.onclick = () => switchTab(btn.dataset.tab);
+  });
+
+  document.getElementById('calmBtn').onclick = () => {
+    state.calmMode = !state.calmMode;
+    saveState();
+  };
+
+  document.getElementById('dyslexiaBtn').onclick = () => {
+    state.dyslexiaMode = !state.dyslexiaMode;
+    saveState();
+  };
+
+  document.getElementById('exitQuizBtn').onclick = () => {
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    switchTab(currentTab);
+  };
+
+  document.getElementById('nextQuestionBtn').onclick = () => {
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    if (quiz.index + 1 < quiz.questions.length) {
+      quiz.index++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  };
+
+  document.getElementById('backHomeBtn').onclick = () => switchTab(currentTab);
+  document.getElementById('goIslandBtn').onclick = () => switchTab('eiland');
+
+  document.getElementById('exportBtn').onclick = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'lynns-leerwereld-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  document.getElementById('importInput').onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(reader.result);
+        state = Object.assign(defaultState(), imported);
+        saveState();
+        renderParents();
+        alert('Back-up is succesvol teruggezet!');
+      } catch (err) {
+        alert('Dit bestand kon niet worden gelezen.');
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  document.getElementById('resetBtn').onclick = () => {
+    if (confirm('Weet je zeker dat je alle sterren en voortgang wilt wissen?')) {
+      state = defaultState();
+      saveState();
+      renderParents();
+    }
+  };
+
+  /* ==================== INIT & PWA ==================== */
+  updateHeader();
+  switchTab('pad');
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
